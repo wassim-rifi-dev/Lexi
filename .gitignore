@@ -1,0 +1,9 @@
+.github/
+
+.idea/
+
+### VS Code ###
+.vscode/
+
+### .env ###
+.env
