@@ -1,3 +1,6 @@
 spring:
   application:
     name: lexi
+
+  config:
+    import: optional:file:.env[.properties]
