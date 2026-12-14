@@ -29,4 +29,12 @@ jobs:
           cache-dependency-path: backend/pom.xml
 
       - name: Build and Test
-        run: ./mvnw -B clean test
+        run: ./mvnw -B clean verify
+
+      - name: Upload JaCoCo Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: backend/target/site/jacoco/
+          if-no-files-found: ignore
