@@ -28,6 +28,9 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
+      - name: Grant execute permission to Maven Wrapper
+        run: chmod +x mvnw
+
       - name: Build and Test
         run: ./mvnw -B clean verify
 
