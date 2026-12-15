@@ -5,11 +5,16 @@ spring:
   config:
     import: optional:file:.env[.properties]
 
+  profiles:
+    default: dev
+
   datasource:
     url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
 
   jpa:
+    open-in-view: false
+
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate

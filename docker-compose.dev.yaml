@@ -1,0 +1,20 @@
+name: lexi-dev
+
+services:
+  postgres:
+    container_name: lexi-postgres-dev
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+
+  backend:
+    container_name: lexi-backend-dev
+
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+
+volumes:
+  postgres_dev_data:
