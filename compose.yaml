@@ -35,6 +35,9 @@ services:
       postgres:
         condition: service_healthy
 
+    networks:
+      - lexi_network
+
 networks:
   lexi_network:
     driver: bridge

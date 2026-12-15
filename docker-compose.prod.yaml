@@ -15,7 +15,3 @@ services:
 
 volumes:
   postgres_prod_data:
-
-networks:
-  lexi_network:
-    driver: bridge
