@@ -31,3 +31,16 @@ CREATE TABLE IF NOT EXISTS avatars (
         (source = 'UPLOADED' AND image_url  IS NOT NULL AND gallery_key IS NULL)
     )
 );
+
+-- ExternalIdentity
+CREATE TABLE IF NOT EXISTS external_identities (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    provider VARCHAR(20) NOT NULL CHECK (provider IN ('GOOGLE')),
+    provider_subject VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    linked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    UNIQUE (provider, provider_subject),
+    UNIQUE (user_id, provider)
+);
