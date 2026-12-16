@@ -81,3 +81,14 @@ CREATE TABLE IF NOT EXISTS one_time_token (
     used_at TIMESTAMPTZ
 );
 
+-- Unit
+CREATE TABLE IF NOT EXISTS units (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    language VARCHAR(10) NOT NULL CHECK (language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
+    cefr_level VARCHAR(2) NOT NULL CHECK (cefr_level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    ordinal INTEGER NOT NULL CHECK (ordinal >= 1),
+    title VARCHAR(200) NOT NULL,
+    theme VARCHAR(100) NOT NULL,
+
+    UNIQUE (language, cefr_level, ordinal)
+);
