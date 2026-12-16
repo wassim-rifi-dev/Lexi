@@ -1,3 +1,5 @@
+
+-- User
 CREATE TABLE IF NOT EXISTS users(
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -13,4 +15,19 @@ CREATE TABLE IF NOT EXISTS users(
     terms_accepted_at TIMESTAMPTZ,
     deletion_requested_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Avatar
+CREATE TABLE IF NOT EXISTS avatars (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+    source VARCHAR(20) NOT NULL CHECK (source IN ('GALLERY', 'UPLOADED')),
+    gallery_key VARCHAR(100),
+    image_url VARCHAR(500),
+    updated_at TIMESTAMPTZ   NOT NULL DEFAULT now(),
+
+    CHECK (
+        (source = 'GALLERY'  AND gallery_key IS NOT NULL AND image_url IS NULL) OR
+        (source = 'UPLOADED' AND image_url  IS NOT NULL AND gallery_key IS NULL)
+    )
 );
