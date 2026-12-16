@@ -58,3 +58,13 @@ CREATE TABLE IF NOT EXISTS refresh_tokens (
     CHECK (expires_at > created_at)
     CHECK (revoked = (revoked_at IS NOT NULL))
 );
+
+-- OneTimeToken
+CREATE TABLE IF NOT EXISTS one_time_token (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    type VARCHAR(30) NOT NULL CHECK (type IN ('EMAIL_VERIFICATION', 'PASSWORD_RESET')),
+    token_hash VARCHAR(64) NOT NULL UNIQUE,
+    expires_at TIMESTAMPTZ   NOT NULL,
+    used_at TIMESTAMPTZ
+)
