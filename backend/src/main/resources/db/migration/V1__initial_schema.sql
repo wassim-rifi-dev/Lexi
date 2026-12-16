@@ -44,3 +44,17 @@ CREATE TABLE IF NOT EXISTS external_identities (
     UNIQUE (provider, provider_subject),
     UNIQUE (user_id, provider)
 );
+
+-- RefreshToken
+CREATE TABLE IF NOT EXISTS refresh_tokens (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash VARCHAR(64) NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    expires_at TIMESTAMPTZ NOT NULL,
+    revoked BOOLEAN NOT NULL DEFAULT FALSE,
+    revoked_at TIMESTAMPTZ,
+
+    CHECK (expires_at > created_at)
+    CHECK (revoked = (revoked_at IS NOT NULL))
+);
