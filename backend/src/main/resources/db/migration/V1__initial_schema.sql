@@ -92,3 +92,14 @@ CREATE TABLE IF NOT EXISTS units (
 
     UNIQUE (language, cefr_level, ordinal)
 );
+
+-- LearningObjective
+CREATE TABLE IF NOT EXISTS learning_objectives (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    unit_id UUID NOT NULL REFERENCES units(id) ON DELETE RESTRICT,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    skill VARCHAR(20) NOT NULL CHECK (skill IN ('VOCABULARY', 'GRAMMAR', 'READING', 'WRITING', 'TRANSLATION')),
+    generation_hints JSONB NOT NULL DEFAULT '{}'::jsonb
+);
