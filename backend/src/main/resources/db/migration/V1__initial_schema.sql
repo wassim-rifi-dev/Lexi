@@ -32,6 +32,19 @@ CREATE TABLE IF NOT EXISTS avatars (
     )
 );
 
+
+-- Gamification
+CREATE TABLE IF NOT EXISTS gamification (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    total_xp BIGINT NOT NULL DEFAULT 0 CHECK (total_xp >= 0),
+    account_level INTEGER NOT NULL DEFAULT 1 CHECK (account_level >= 1),
+    current_streak INTEGER NOT NULL DEFAULT 0 CHECK (current_streak >= 0),
+    longest_streak INTEGER NOT NULL DEFAULT 0 CHECK (longest_streak >= 0),
+    last_active_date  DATE,
+
+    CHECK (longest_streak >= current_streak)
+);
+
 -- ExternalIdentity
 CREATE TABLE IF NOT EXISTS external_identities (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -67,4 +80,4 @@ CREATE TABLE IF NOT EXISTS one_time_token (
     token_hash VARCHAR(64) NOT NULL UNIQUE,
     expires_at TIMESTAMPTZ   NOT NULL,
     used_at TIMESTAMPTZ
-)
+);
