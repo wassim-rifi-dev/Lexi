@@ -7,11 +7,11 @@ CREATE TABLE IF NOT EXISTS users(
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
     username VARCHAR(50) NOT NULL,
-    reference_language VARCHAR(10) NOT NULL,
-    status VARCHAR(30) NOT NULL,
-    role VARCHAR(30) NOT NULL,
+    reference_language VARCHAR(10) NOT NULL CHECK (reference_language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
+    status VARCHAR(30) NOT NULL CHECK (status IN ('PENDING_VERIFICATION', 'ACTIVE', 'SUSPENDED', 'BANNED', 'DELETION_PENDING')),
+    role VARCHAR(30) NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
     birth_date DATE NOT NULL,
-    onboarding_step INTEGER NOT NULL DEFAULT 0,
+    onboarding_step INTEGER NOT NULL DEFAULT 0 CHECK (onboarding_step >= 0),
     terms_accepted_at TIMESTAMPTZ,
     deletion_requested_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -31,7 +31,6 @@ CREATE TABLE IF NOT EXISTS avatars (
         (source = 'UPLOADED' AND image_url  IS NOT NULL AND gallery_key IS NULL)
     )
 );
-
 
 -- Gamification
 CREATE TABLE IF NOT EXISTS gamification (
@@ -81,3 +80,4 @@ CREATE TABLE IF NOT EXISTS one_time_token (
     expires_at TIMESTAMPTZ   NOT NULL,
     used_at TIMESTAMPTZ
 );
+
