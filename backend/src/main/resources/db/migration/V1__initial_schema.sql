@@ -226,3 +226,30 @@ CREATE TABLE IF NOT EXISTS session_exercises (
     UNIQUE (session_id, position),
     UNIQUE (session_id, exercise_id)
 );
+
+-- ExerciseAttempt
+CREATE TABLE IF NOT EXISTS exercise_attempts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    session_exercise_id UUID NOT NULL UNIQUE REFERENCES session_exercises(id) ON DELETE CASCADE,
+    answer TEXT NOT NULL,
+    result VARCHAR(20) NOT NULL CHECK (result IN ('CORRECT', 'PARTIAL', 'INCORRECT')),
+    graded_by VARCHAR(20) NOT NULL CHECK (graded_by IN ('EXACT', 'FUZZY', 'AI')),
+    error_tag VARCHAR(50),
+    xp_awarded INTEGER NOT NULL DEFAULT 0 CHECK (xp_awarded >= 0),
+    answered_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- UserObjectiveProgress
+CREATE TABLE IF NOT EXISTS user_objective_progress (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    learning_objective_id UUID NOT NULL REFERENCES learning_objectives(id) ON DELETE CASCADE,
+    mastery INTEGER NOT NULL DEFAULT 0 CHECK (mastery BETWEEN 0 AND 100),
+    attempt_count INTEGER NOT NULL DEFAULT 0 CHECK (attempt_count >= 0),
+    correct_count INTEGER NOT NULL DEFAULT 0 CHECK (correct_count >= 0),
+    last_practiced_at TIMESTAMPTZ,
+
+    UNIQUE (user_id, learning_objective_id),
+    CHECK (correct_count <= attempt_count),
+    CHECK ((attempt_count = 0) = (last_practiced_at IS NULL))
+);
