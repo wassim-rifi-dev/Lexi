@@ -151,3 +151,17 @@ CREATE TABLE IF NOT EXISTS reports (
     CHECK ((status = 'OPEN') = (resolved_at IS NULL)),
     CHECK (resolved_at IS NULL OR resolved_at >= created_at)
 );
+
+-- LearningLanguage
+CREATE TABLE IF NOT EXISTS learning_languages (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    target_language VARCHAR(10) NOT NULL CHECK (target_language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
+    cefr_level VARCHAR(2) NOT NULL DEFAULT 'A1' CHECK (cefr_level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    is_current BOOLEAN NOT NULL DEFAULT FALSE,
+    consecutive_good_sessions INTEGER NOT NULL DEFAULT 0 CHECK (consecutive_good_sessions >= 0),
+    consecutive_bad_sessions INTEGER NOT NULL DEFAULT 0 CHECK (consecutive_bad_sessions >= 0),
+    started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    UNIQUE (user_id, target_language)
+);
