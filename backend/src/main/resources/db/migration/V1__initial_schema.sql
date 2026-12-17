@@ -115,3 +115,24 @@ CREATE TABLE IF NOT EXISTS ai_requests (
     status VARCHAR(20) NOT NULL CHECK (status IN ('SUCCESS', 'INVALID_OUTPUT', 'TIMEOUT', 'ERROR')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Exercises
+CREATE TABLE IF NOT EXISTS exercises (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    learning_objective_id UUID NOT NULL REFERENCES learning_objectives(id) ON DELETE RESTRICT,
+    ai_request_id UUID REFERENCES ai_requests(id) ON DELETE SET NULL,
+    type VARCHAR(30) NOT NULL CHECK (type IN (
+        'QCM', 'TRUE_FALSE', 'MATCHING', 'WORD_ORDER', 'FILL_IN_BLANK',
+        'TRANSLATION', 'ERROR_CORRECTION', 'READING_COMPREHENSION'
+    )),
+    payload JSONB NOT NULL,
+    reference_language VARCHAR(10) NOT NULL CHECK (reference_language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
+    target_language VARCHAR(10) NOT NULL CHECK (target_language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
+    cefr_level VARCHAR(2) NOT NULL CHECK (cefr_level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    difficulty INTEGER NOT NULL CHECK (difficulty BETWEEN 1 AND 5),
+    explanation TEXT,
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'REPORTED', 'RETRACTED')),
+
+    CHECK (reference_language <> target_language),
+    CHECK (jsonb_typeof(payload) = 'object')
+);
