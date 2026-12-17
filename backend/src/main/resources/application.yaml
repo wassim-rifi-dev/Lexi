@@ -18,3 +18,9 @@ spring:
 
     hibernate:
       ddl-auto: validate
+
+lexi:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    refresh-token-ttl: 7d
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
