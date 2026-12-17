@@ -21,6 +21,8 @@ public class SecurityConfig {
                 .formLogin(FormLoginConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                    .requestMatchers("/api/auth/logout").authenticated()
+                    .requestMatchers("/api/auth/**").permitAll()
                     .anyRequest().authenticated()
                 )
                 .build();
