@@ -165,3 +165,13 @@ CREATE TABLE IF NOT EXISTS learning_languages (
 
     UNIQUE (user_id, target_language)
 );
+
+CREATE TABLE IF NOT EXISTS skill_scores (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    learning_language_id UUID NOT NULL REFERENCES learning_languages(id) ON DELETE CASCADE,
+    skill VARCHAR(20) NOT NULL CHECK (skill IN ('VOCABULARY', 'GRAMMAR', 'READING', 'WRITING', 'TRANSLATION')),
+    score DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (score BETWEEN 0 AND 100),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    UNIQUE (learning_language_id, skill)
+);
