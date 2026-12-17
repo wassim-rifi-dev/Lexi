@@ -214,3 +214,15 @@ CREATE TABLE IF NOT EXISTS learning_sessions (
     CHECK (status <> 'IN_PROGRESS' OR completed_at IS NULL),
     CHECK (status <> 'COMPLETED'   OR completed_at IS NOT NULL)
 );
+
+-- SessionExercise
+CREATE TABLE IF NOT EXISTS session_exercises (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    session_id UUID NOT NULL REFERENCES learning_sessions(id) ON DELETE CASCADE,
+    exercise_id UUID NOT NULL REFERENCES exercises(id) ON DELETE RESTRICT,
+    position INTEGER NOT NULL CHECK (position >= 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'ANSWERED', 'SKIPPED')),
+
+    UNIQUE (session_id, position),
+    UNIQUE (session_id, exercise_id)
+);
