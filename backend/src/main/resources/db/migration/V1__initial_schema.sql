@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS refresh_tokens (
     revoked BOOLEAN NOT NULL DEFAULT FALSE,
     revoked_at TIMESTAMPTZ,
 
-    CHECK (expires_at > created_at)
+    CHECK (expires_at > created_at),
     CHECK (revoked = (revoked_at IS NOT NULL))
 );
 
