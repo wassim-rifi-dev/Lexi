@@ -136,3 +136,18 @@ CREATE TABLE IF NOT EXISTS exercises (
     CHECK (reference_language <> target_language),
     CHECK (jsonb_typeof(payload) = 'object')
 );
+
+-- Reports
+CREATE TABLE IF NOT EXISTS reports (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    reporter_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    exercise_id UUID NOT NULL REFERENCES exercises(id) ON DELETE CASCADE,
+    reason VARCHAR(500) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'RESOLVED', 'REJECTED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    resolved_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    resolved_at TIMESTAMPTZ,
+
+    CHECK ((status = 'OPEN') = (resolved_at IS NULL)),
+    CHECK (resolved_at IS NULL OR resolved_at >= created_at)
+);
