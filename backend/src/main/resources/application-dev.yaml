@@ -11,3 +11,7 @@ springdoc:
     enabled: true
   swagger-ui:
     enabled: true
+
+lexi:
+  security:
+    access-token-ttl: 1d
