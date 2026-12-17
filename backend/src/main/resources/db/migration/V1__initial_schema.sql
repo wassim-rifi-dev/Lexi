@@ -198,3 +198,19 @@ CREATE TABLE IF NOT EXISTS flashcards (
     UNIQUE (learning_language_id, word),
     CHECK ((state = 'NEW') = (last_reviewed_at IS NULL))
 );
+
+-- LearningSession
+CREATE TABLE IF NOT EXISTS learning_sessions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    learning_language_id UUID NOT NULL REFERENCES learning_languages(id) ON DELETE CASCADE,
+    type VARCHAR(20) NOT NULL CHECK (type IN ('DAILY', 'PLACEMENT_TEST')),
+    status VARCHAR(20) NOT NULL DEFAULT 'IN_PROGRESS' CHECK (status IN ('IN_PROGRESS', 'COMPLETED', 'ABANDONED')),
+    score DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (score BETWEEN 0 AND 100),
+    xp_earned INTEGER NOT NULL DEFAULT 0 CHECK (xp_earned >= 0),
+    started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    completed_at TIMESTAMPTZ,
+
+    CHECK (completed_at IS NULL OR completed_at >= started_at),
+    CHECK (status <> 'IN_PROGRESS' OR completed_at IS NULL),
+    CHECK (status <> 'COMPLETED'   OR completed_at IS NOT NULL)
+);
