@@ -10,7 +10,6 @@ CREATE TABLE IF NOT EXISTS users(
     reference_language VARCHAR(10) NOT NULL CHECK (reference_language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
     status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'BANNED', 'DELETION_PENDING')),
     role VARCHAR(30) NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
-    birth_date DATE NOT NULL,
     onboarding_step INTEGER NOT NULL DEFAULT 0 CHECK (onboarding_step >= 0),
     terms_accepted_at TIMESTAMPTZ,
     deletion_requested_at TIMESTAMPTZ,
