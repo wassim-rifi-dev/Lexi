@@ -103,3 +103,15 @@ CREATE TABLE IF NOT EXISTS learning_objectives (
     skill VARCHAR(20) NOT NULL CHECK (skill IN ('VOCABULARY', 'GRAMMAR', 'READING', 'WRITING', 'TRANSLATION')),
     generation_hints JSONB NOT NULL DEFAULT '{}'::jsonb
 );
+
+-- AiRequest
+CREATE TABLE IF NOT EXISTS ai_requests (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    task VARCHAR(30) NOT NULL CHECK (task IN ('GENERATE_EXERCISES', 'GRADE_ANSWER', 'MODERATE_TEXT', 'ASSESS_USER_LEVEL')),
+    input_tokens INTEGER NOT NULL DEFAULT 0 CHECK (input_tokens >= 0),
+    output_tokens INTEGER NOT NULL DEFAULT 0 CHECK (output_tokens >= 0),
+    cost_usd NUMERIC(12, 6) NOT NULL DEFAULT 0 CHECK (cost_usd >= 0),
+    status VARCHAR(20) NOT NULL CHECK (status IN ('SUCCESS', 'INVALID_OUTPUT', 'TIMEOUT', 'ERROR')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
