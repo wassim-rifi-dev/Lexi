@@ -166,6 +166,7 @@ CREATE TABLE IF NOT EXISTS learning_languages (
     UNIQUE (user_id, target_language)
 );
 
+-- SkillScores
 CREATE TABLE IF NOT EXISTS skill_scores (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     learning_language_id UUID NOT NULL REFERENCES learning_languages(id) ON DELETE CASCADE,
@@ -174,4 +175,26 @@ CREATE TABLE IF NOT EXISTS skill_scores (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
 
     UNIQUE (learning_language_id, skill)
+);
+
+-- Flashcard
+CREATE TABLE IF NOT EXISTS flashcards (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    learning_language_id UUID NOT NULL REFERENCES learning_languages(id) ON DELETE CASCADE,
+    source_exercise_id UUID REFERENCES exercises(id) ON DELETE SET NULL,
+    word VARCHAR(200) NOT NULL,
+    translation VARCHAR(200) NOT NULL,
+    definition TEXT,
+    example TEXT,
+    context_sentence TEXT,
+    cefr_level VARCHAR(2) NOT NULL CHECK (cefr_level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    state VARCHAR(20) NOT NULL DEFAULT 'NEW' CHECK (state IN ('NEW', 'LEARNING', 'REVIEW', 'MASTERED', 'SUSPENDED')),
+    ease VARCHAR(10) CHECK (ease IN ('AGAIN', 'GOOD', 'EASY')),
+    interval_days INTEGER NOT NULL DEFAULT 0 CHECK (interval_days >= 0),
+    due_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    lapses INTEGER NOT NULL DEFAULT 0 CHECK (lapses >= 0),
+    last_reviewed_at TIMESTAMPTZ,
+
+    UNIQUE (learning_language_id, word),
+    CHECK ((state = 'NEW') = (last_reviewed_at IS NULL))
 );
