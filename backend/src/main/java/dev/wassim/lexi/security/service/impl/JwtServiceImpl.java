@@ -1,8 +1,7 @@
+package dev.wassim.lexi.security.service.impl;
 
-package dev.wassim.lexi.common.service.impl;
-
-import dev.wassim.lexi.common.properties.SecurityProperties;
-import dev.wassim.lexi.common.service.JwtService;
+import dev.wassim.lexi.security.properties.SecurityProperties;
+import dev.wassim.lexi.security.service.JwtService;
 import dev.wassim.lexi.features.user.model.entity.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
