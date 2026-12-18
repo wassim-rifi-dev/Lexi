@@ -1,4 +1,4 @@
-package dev.wassim.lexi.common.properties;
+package dev.wassim.lexi.security.properties;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

@@ -1,7 +1,7 @@
-package dev.wassim.lexi.common.config;
+package dev.wassim.lexi.security.config;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
-import dev.wassim.lexi.common.properties.SecurityProperties;
+import dev.wassim.lexi.security.properties.SecurityProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;

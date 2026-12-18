@@ -1,6 +1,6 @@
-package dev.wassim.lexi.common.config;
+package dev.wassim.lexi.security.config;
 
-import dev.wassim.lexi.common.properties.SecurityProperties;
+import dev.wassim.lexi.security.properties.SecurityProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

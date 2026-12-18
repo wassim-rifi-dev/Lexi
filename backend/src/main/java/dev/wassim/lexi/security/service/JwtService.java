@@ -1,4 +1,4 @@
-package dev.wassim.lexi.common.service;
+package dev.wassim.lexi.security.service;
 
 import dev.wassim.lexi.features.user.model.entity.User;
 
