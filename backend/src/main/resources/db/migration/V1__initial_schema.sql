@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS users(
     last_name VARCHAR(100) NOT NULL,
     username VARCHAR(50) NOT NULL,
     reference_language VARCHAR(10) NOT NULL CHECK (reference_language IN ('FRENCH', 'ENGLISH', 'ARABIC')),
-    status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'BANNED', 'DELETION_PENDING')),
+    status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'SUSPENDED', 'BANNED', 'DELETION_PENDING')),
     role VARCHAR(30) NOT NULL DEFAULT 'USER' CHECK (role IN ('USER', 'ADMIN')),
     onboarding_step INTEGER NOT NULL DEFAULT 0 CHECK (onboarding_step >= 0),
     terms_accepted_at TIMESTAMPTZ,
