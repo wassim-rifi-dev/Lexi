@@ -41,7 +41,7 @@ public class RefreshTokenController {
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie(rotation.refreshToken(), securityProperties.refreshTokenTtl()))
-                .body(Map.of("accessToken", jwtService.generateAccessToken(rotation.user())));
+                .body(Map.of("accessToken", jwtService.generateAccessToken(rotation.refreshToken().user())));
     }
 
     private static String cookie(String value, Duration maxAge) {
