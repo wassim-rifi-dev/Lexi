@@ -48,5 +48,5 @@ public class RefreshToken {
         }
     }
 
-    public boolean isActive() { return !expiresAt.isAfter(Instant.now()); }
+    public boolean isActive() { return !revoked && !expiresAt.isAfter(Instant.now()); }
 }
