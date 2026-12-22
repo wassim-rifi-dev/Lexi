@@ -1,6 +1,6 @@
-package dev.wassim.lexi.security.config;
+package dev.wassim.lexi.features.security.config;
 
-import dev.wassim.lexi.security.properties.SecurityProperties;
+import dev.wassim.lexi.features.security.properties.SecurityProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;

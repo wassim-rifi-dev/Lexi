@@ -1,6 +1,6 @@
-package dev.wassim.lexi.security.repository;
+package dev.wassim.lexi.features.security.repository;
 
-import dev.wassim.lexi.security.model.RefreshToken;
+import dev.wassim.lexi.features.security.model.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

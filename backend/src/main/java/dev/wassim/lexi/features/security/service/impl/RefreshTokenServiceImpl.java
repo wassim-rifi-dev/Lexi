@@ -1,12 +1,12 @@
-package dev.wassim.lexi.security.service.impl;
+package dev.wassim.lexi.features.security.service.impl;
 
 import dev.wassim.lexi.features.user.exception.InactiveUserException;
-import dev.wassim.lexi.security.dto.response.RotatedRefreshTokenResponse;
-import dev.wassim.lexi.security.exception.InvalidRefreshTokenException;
-import dev.wassim.lexi.security.model.RefreshToken;
-import dev.wassim.lexi.security.properties.SecurityProperties;
-import dev.wassim.lexi.security.repository.RefreshTokenRepository;
-import dev.wassim.lexi.security.service.RefreshTokenService;
+import dev.wassim.lexi.features.security.dto.response.RotatedRefreshTokenResponse;
+import dev.wassim.lexi.features.security.exception.InvalidRefreshTokenException;
+import dev.wassim.lexi.features.security.model.RefreshToken;
+import dev.wassim.lexi.features.security.properties.SecurityProperties;
+import dev.wassim.lexi.features.security.repository.RefreshTokenRepository;
+import dev.wassim.lexi.features.security.service.RefreshTokenService;
 import dev.wassim.lexi.features.user.model.entity.User;
 import dev.wassim.lexi.features.user.model.enums.AccountStatus;
 import lombok.RequiredArgsConstructor;

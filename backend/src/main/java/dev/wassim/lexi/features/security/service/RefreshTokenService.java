@@ -1,7 +1,7 @@
-package dev.wassim.lexi.security.service;
+package dev.wassim.lexi.features.security.service;
 
 import dev.wassim.lexi.features.user.model.entity.User;
-import dev.wassim.lexi.security.dto.response.RotatedRefreshTokenResponse;
+import dev.wassim.lexi.features.security.dto.response.RotatedRefreshTokenResponse;
 
 public interface RefreshTokenService {
     public String createRefreshToken(User user);

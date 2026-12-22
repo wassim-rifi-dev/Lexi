@@ -1,4 +1,4 @@
-package dev.wassim.lexi.security.model;
+package dev.wassim.lexi.features.security.model;
 
 import jakarta.persistence.*;
 import lombok.*;
