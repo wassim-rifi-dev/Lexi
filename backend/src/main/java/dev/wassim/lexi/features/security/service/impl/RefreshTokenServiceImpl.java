@@ -1,7 +1,7 @@
 package dev.wassim.lexi.features.security.service.impl;
 
 import dev.wassim.lexi.features.user.exception.InactiveUserException;
-import dev.wassim.lexi.features.security.dto.response.RotatedRefreshTokenResponse;
+import dev.wassim.lexi.features.security.dto.response.RotatedRefreshToken;
 import dev.wassim.lexi.features.security.exception.InvalidRefreshTokenException;
 import dev.wassim.lexi.features.security.model.RefreshToken;
 import dev.wassim.lexi.features.security.properties.SecurityProperties;
@@ -60,7 +60,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
 
     @Override
     @Transactional
-    public RotatedRefreshTokenResponse verifyAndRotateRefreshToken(String rawToken) {
+    public RotatedRefreshToken verifyAndRotateRefreshToken(String rawToken) {
         String hashedToken = hashToken(rawToken);
 
         RefreshToken refreshToken = refreshTokenRepository.findByTokenHash(hashedToken)
@@ -81,7 +81,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
             throw new InactiveUserException("User with email " + user.getEmail() + " is inactive: ");
         }
 
-        return new RotatedRefreshTokenResponse(user.getEmail() , createRefreshToken(user));
+        return new RotatedRefreshToken(user.getEmail() , createRefreshToken(user));
     }
 
     private String hashToken(String token) {
