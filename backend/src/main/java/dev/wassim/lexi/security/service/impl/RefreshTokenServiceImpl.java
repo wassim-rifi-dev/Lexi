@@ -39,6 +39,10 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
                 .withoutPadding()
                 .encodeToString(randomBytes);
 
+        if (user.getStatus() != AccountStatus.ACTIVE) {
+            throw new InactiveUserException("User with email " + user.getEmail() + " is inactive: ");
+        }
+
         Instant now = Instant.now();
         RefreshToken refreshToken = RefreshToken.builder()
                 .tokenHash(hashToken(rawToken))
