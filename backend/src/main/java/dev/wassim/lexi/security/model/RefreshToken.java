@@ -1,10 +1,7 @@
 package dev.wassim.lexi.security.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import dev.wassim.lexi.features.user.model.entity.User;
 
 import java.time.Instant;
@@ -12,6 +9,7 @@ import java.util.UUID;
 
 @Builder
 @Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
@@ -48,5 +46,5 @@ public class RefreshToken {
         }
     }
 
-    public boolean isActive() { return !revoked && !expiresAt.isAfter(Instant.now()); }
+    public boolean isExpired() { return !expiresAt.isAfter(Instant.now()); }
 }

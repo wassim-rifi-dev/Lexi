@@ -1,6 +1,6 @@
-package dev.wassim.lexi.security.dto.request;
+package dev.wassim.lexi.security.dto.response;
 
-public record RotatedRefreshToken(
+public record RotatedRefreshTokenResponse (
     String email,
     String refreshToken
 ) {}

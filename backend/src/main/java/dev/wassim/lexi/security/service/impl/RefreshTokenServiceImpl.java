@@ -1,10 +1,14 @@
 package dev.wassim.lexi.security.service.impl;
 
+import dev.wassim.lexi.features.user.exception.InactiveUserException;
+import dev.wassim.lexi.security.dto.response.RotatedRefreshTokenResponse;
+import dev.wassim.lexi.security.exception.InvalidRefreshTokenException;
 import dev.wassim.lexi.security.model.RefreshToken;
 import dev.wassim.lexi.security.properties.SecurityProperties;
 import dev.wassim.lexi.security.repository.RefreshTokenRepository;
 import dev.wassim.lexi.security.service.RefreshTokenService;
 import dev.wassim.lexi.features.user.model.entity.User;
+import dev.wassim.lexi.features.user.model.enums.AccountStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,6 +42,7 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         Instant now = Instant.now();
         RefreshToken refreshToken = RefreshToken.builder()
                 .tokenHash(hashToken(rawToken))
+                .user(user)
                 .createdAt(now)
                 .expiresAt(now.plus(securityProperties.refreshTokenTtl()))
                 .revoked(false)
@@ -47,6 +52,32 @@ public class RefreshTokenServiceImpl implements RefreshTokenService {
         refreshTokenRepository.save(refreshToken);
 
         return rawToken;
+    }
+
+    @Override
+    @Transactional
+    public RotatedRefreshTokenResponse verifyAndRotateRefreshToken(String rawToken) {
+        String hashedToken = hashToken(rawToken);
+
+        RefreshToken refreshToken = refreshTokenRepository.findByTokenHash(hashedToken)
+                .orElseThrow(() -> new InvalidRefreshTokenException("Invalid refresh token."));
+
+        if (refreshToken.isRevoked() || refreshToken.isExpired()) {
+            throw new InvalidRefreshTokenException("Refresh token has been revoked or expired.");
+        }
+
+        User user = refreshToken.getUser();
+
+        Instant now = Instant.now();
+
+        refreshToken.setRevoked(true);
+        refreshToken.setRevokedAt(now);
+
+        if (user.getStatus() != AccountStatus.ACTIVE) {
+            throw new InactiveUserException("User with email " + user.getEmail() + " is inactive: ");
+        }
+
+        return new RotatedRefreshTokenResponse(user.getEmail() , createRefreshToken(user));
     }
 
     private String hashToken(String token) {
