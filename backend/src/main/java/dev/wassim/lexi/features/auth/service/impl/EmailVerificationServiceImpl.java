@@ -1,9 +1,16 @@
 package dev.wassim.lexi.features.auth.service.impl;
 
+import dev.wassim.lexi.common.service.EmailService;
+import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
 import dev.wassim.lexi.features.auth.properties.EmailVerificationProperties;
+import dev.wassim.lexi.features.auth.repository.EmailVerificationTokenRepository;
 import dev.wassim.lexi.features.auth.service.EmailVerificationService;
+import dev.wassim.lexi.features.user.model.entity.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -15,6 +22,42 @@ import java.util.HexFormat;
 @RequiredArgsConstructor
 public class EmailVerificationServiceImpl implements EmailVerificationService {
     private final EmailVerificationProperties emailVerificationProperties;
+    private final EmailVerificationTokenRepository tokenRepository;
+    private final EmailService emailService;
+
+    @Override
+    @Transactional
+    public void sendVerificationEmail(User user) {
+        tokenRepository.deleteByUserId(user.getId());
+
+        String rawToken = generateToken();
+
+        tokenRepository.save(EmailVerificationToken.builder()
+                .user(user)
+                .tokenHash(hashToken(rawToken))
+                .expiresAt(Instant.now().plus(emailVerificationProperties.tokenTtl()))
+                .build());
+
+        emailService.sendEmail(
+                user.getEmail(),
+                "Vérifiez votre adresse email",
+                buildBody(user, rawToken)
+        );
+    }
+
+    private String buildBody(User user, String rawToken) {
+        return """
+                Bonjour %s,
+
+                Votre code de vérification est : %s
+
+                Il expire dans %d minutes.
+                """.formatted(
+                user.getFirstName(),
+                rawToken,
+                emailVerificationProperties.tokenTtl().toMinutes()
+        );
+    }
 
     private String generateToken() {
         SecureRandom random = new SecureRandom();
