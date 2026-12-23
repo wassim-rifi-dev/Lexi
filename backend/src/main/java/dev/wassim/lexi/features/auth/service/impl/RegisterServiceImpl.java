@@ -1,0 +1,41 @@
+package dev.wassim.lexi.features.auth.service.impl;
+
+import dev.wassim.lexi.features.user.exception.EmailAlreadyUsedException;
+import dev.wassim.lexi.features.auth.dto.request.RegisterRequestDTO;
+import dev.wassim.lexi.features.auth.mapper.RegisterMapper;
+import dev.wassim.lexi.features.auth.service.EmailVerificationService;
+import dev.wassim.lexi.features.auth.service.RegisterService;
+import dev.wassim.lexi.features.user.model.entity.User;
+import dev.wassim.lexi.features.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Locale;
+
+@Service
+@RequiredArgsConstructor
+public class RegisterServiceImpl implements RegisterService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RegisterMapper registerMapper;
+    private final EmailVerificationService emailVerificationService;
+
+    @Override
+    @Transactional
+    public void register(RegisterRequestDTO request) {
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
+
+        if (userRepository.existsByEmail(email)) {
+            throw new EmailAlreadyUsedException("Email " + email + " is already used.");
+        }
+
+        User user = registerMapper.toEntity(request, passwordEncoder.encode(request.password()));
+
+        User savedUser = userRepository.save(user);
+
+        emailVerificationService.sendVerificationEmail(savedUser);
+    }
+}
