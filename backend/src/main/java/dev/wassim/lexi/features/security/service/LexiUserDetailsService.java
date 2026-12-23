@@ -1,9 +1,8 @@
 package dev.wassim.lexi.features.security.service;
 
-import dev.wassim.lexi.common.exception.UserNotFoundException;
 import dev.wassim.lexi.features.user.model.entity.User;
 import dev.wassim.lexi.features.user.model.enums.AccountStatus;
-import dev.wassim.lexi.features.user.repository.UserRepository;
+import dev.wassim.lexi.features.user.service.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -13,12 +12,11 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 public class LexiUserDetailsService implements UserDetailsService {
-    private final UserRepository userRepository;
+    private final UserService userService;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepository.findByEmail(username)
-                .orElseThrow(() -> new UserNotFoundException("User not found with email: " + username));
+        User user = userService.getUserByEmail(username);
 
         return org.springframework.security.core.userdetails.User
             .withUsername(user.getEmail())

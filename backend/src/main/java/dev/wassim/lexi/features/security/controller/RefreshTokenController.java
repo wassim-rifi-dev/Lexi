@@ -4,6 +4,8 @@ import dev.wassim.lexi.features.security.dto.response.RotatedRefreshToken;
 import dev.wassim.lexi.features.security.properties.SecurityProperties;
 import dev.wassim.lexi.features.security.service.JwtService;
 import dev.wassim.lexi.features.security.service.RefreshTokenService;
+import dev.wassim.lexi.features.user.model.entity.User;
+import dev.wassim.lexi.features.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -24,6 +26,8 @@ import java.util.Map;
 public class RefreshTokenController {
     private final RefreshTokenService refreshTokenService;
 
+    private final UserService userService;
+
     private final JwtService jwtService;
 
     private final SecurityProperties securityProperties;
@@ -39,9 +43,11 @@ public class RefreshTokenController {
 
         RotatedRefreshToken rotation = refreshTokenService.verifyAndRotateRefreshToken(raw);
 
+        User user = userService.getUserByEmail(rotation.email());
+
         return ResponseEntity.ok()
                 .header(HttpHeaders.SET_COOKIE, cookie(rotation.refreshToken(), securityProperties.refreshTokenTtl()))
-                .body(Map.of("accessToken", jwtService.generateAccessToken(rotation.refreshToken().user())));
+                .body(Map.of("accessToken", jwtService.generateAccessToken(user)));
     }
 
     private static String cookie(String value, Duration maxAge) {
