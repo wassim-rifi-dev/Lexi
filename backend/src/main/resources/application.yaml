@@ -13,6 +13,15 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
 
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
   jpa:
     open-in-view: false
 
@@ -20,6 +29,10 @@ spring:
       ddl-auto: validate
 
 lexi:
+  email:
+    from: ${MAIL_FROM:wassimrifi.dev@gmail.com}
+    sender-name: Lexi
+
   security:
     jwt-secret: ${JWT_SECRET}
     refresh-token-ttl: 7d
