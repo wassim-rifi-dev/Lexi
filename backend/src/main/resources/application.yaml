@@ -33,6 +33,11 @@ lexi:
     from: ${MAIL_FROM:wassimrifi.dev@gmail.com}
     sender-name: Lexi
 
+  email-verification:
+    token-chars: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789
+    token-length: 6
+    token-ttl: 15m
+
   security:
     jwt-secret: ${JWT_SECRET}
     refresh-token-ttl: 7d
