@@ -1,0 +1,17 @@
+name: lexi-prod
+
+services:
+  postgres:
+    container_name: lexi-postgres-prod
+
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+
+  backend:
+    container_name: lexi-backend-prod
+
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+
+volumes:
+  postgres_prod_data:
