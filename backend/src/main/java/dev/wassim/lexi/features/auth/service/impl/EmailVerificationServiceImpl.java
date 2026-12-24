@@ -1,6 +1,7 @@
 package dev.wassim.lexi.features.auth.service.impl;
 
 import dev.wassim.lexi.common.service.EmailService;
+import dev.wassim.lexi.features.auth.dto.request.VerifyEmailRequestDTO;
 import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
 import dev.wassim.lexi.features.auth.properties.EmailVerificationProperties;
 import dev.wassim.lexi.features.auth.repository.EmailVerificationTokenRepository;
@@ -43,6 +44,11 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
                 "Vérifiez votre adresse email",
                 buildBody(user, rawToken)
         );
+    }
+
+    @Override
+    public void verifyEmail(VerifyEmailRequestDTO requestDTO) {
+        
     }
 
     private String buildBody(User user, String rawToken) {
