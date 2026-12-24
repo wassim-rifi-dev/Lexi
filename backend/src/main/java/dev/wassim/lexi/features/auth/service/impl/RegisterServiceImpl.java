@@ -6,7 +6,9 @@ import dev.wassim.lexi.features.auth.mapper.RegisterMapper;
 import dev.wassim.lexi.features.auth.service.EmailVerificationService;
 import dev.wassim.lexi.features.auth.service.RegisterService;
 import dev.wassim.lexi.features.user.model.entity.User;
+import dev.wassim.lexi.features.user.model.enums.AccountStatus;
 import dev.wassim.lexi.features.user.repository.UserRepository;
+import dev.wassim.lexi.features.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,10 +19,14 @@ import java.util.Locale;
 @Service
 @RequiredArgsConstructor
 public class RegisterServiceImpl implements RegisterService {
+    private final UserService userService;
 
     private final UserRepository userRepository;
+
     private final PasswordEncoder passwordEncoder;
+
     private final RegisterMapper registerMapper;
+
     private final EmailVerificationService emailVerificationService;
 
     @Override
@@ -28,11 +34,12 @@ public class RegisterServiceImpl implements RegisterService {
     public void register(RegisterRequestDTO request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
 
-        if (userRepository.existsByEmail(email)) {
+        if (userService.existUserByEmail(email)) {
             throw new EmailAlreadyUsedException("Email " + email + " is already used.");
         }
 
         User user = registerMapper.toEntity(request, passwordEncoder.encode(request.password()));
+        user.setStatus(AccountStatus.PENDING_VERIFICATION);
 
         User savedUser = userRepository.save(user);
 
