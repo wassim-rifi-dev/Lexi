@@ -1,4 +1,4 @@
-package dev.wassim.lexi.features.security.exception;
+package dev.wassim.lexi.features.auth.exception;
 
 public class InvalidRefreshTokenException extends RuntimeException {
     public InvalidRefreshTokenException(String message) {

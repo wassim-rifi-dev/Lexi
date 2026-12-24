@@ -1,6 +1,5 @@
 package dev.wassim.lexi.features.auth.exception;
 
-import dev.wassim.lexi.features.security.exception.InvalidRefreshTokenException;
 import dev.wassim.lexi.features.user.exception.EmailAlreadyUsedException;
 import dev.wassim.lexi.features.user.exception.InactiveUserException;
 import org.springframework.http.HttpStatus;
@@ -37,6 +36,19 @@ public class AuthExceptionHandler {
         );
 
         problem.setTitle("Invalid refresh token");
+
+        return problem;
+    }
+
+    @ExceptionHandler(InvalidVerificationTokenException.class)
+    public ProblemDetail handleInvalidVerificationToken(InvalidVerificationTokenException exception) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                exception.getMessage()
+        );
+
+        problem.setTitle("Invalid verification token");
 
         return problem;
     }
