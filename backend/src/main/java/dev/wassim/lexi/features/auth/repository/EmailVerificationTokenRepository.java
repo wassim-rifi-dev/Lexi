@@ -1,6 +1,7 @@
 package dev.wassim.lexi.features.auth.repository;
 
 import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
+import dev.wassim.lexi.features.user.model.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -13,6 +14,6 @@ public interface EmailVerificationTokenRepository extends JpaRepository<EmailVer
     Optional<EmailVerificationToken> findByTokenHash(String tokenHash);
 
     @Modifying
-    @Query("DELETE FROM EmailVerificationToken t WHERE t.user.id = :userId")
-    void deleteByUserId(UUID userId);
+    @Query("DELETE FROM EmailVerificationToken t WHERE t.user = :user")
+    void deleteByUser(User user);
 }

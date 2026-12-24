@@ -6,7 +6,10 @@ import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
 import dev.wassim.lexi.features.auth.properties.EmailVerificationProperties;
 import dev.wassim.lexi.features.auth.repository.EmailVerificationTokenRepository;
 import dev.wassim.lexi.features.auth.service.EmailVerificationService;
+import dev.wassim.lexi.features.auth.exception.InvalidVerificationTokenException;
 import dev.wassim.lexi.features.user.model.entity.User;
+import dev.wassim.lexi.features.user.model.enums.AccountStatus;
+import dev.wassim.lexi.features.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,21 +26,27 @@ import java.util.HexFormat;
 @RequiredArgsConstructor
 public class EmailVerificationServiceImpl implements EmailVerificationService {
     private final EmailVerificationProperties emailVerificationProperties;
+
     private final EmailVerificationTokenRepository tokenRepository;
+
     private final EmailService emailService;
+
+    private final UserRepository userRepository;
 
     @Override
     @Transactional
     public void sendVerificationEmail(User user) {
-        tokenRepository.deleteByUserId(user.getId());
+        tokenRepository.deleteByUser(user);
 
         String rawToken = generateToken();
 
-        tokenRepository.save(EmailVerificationToken.builder()
-                .user(user)
-                .tokenHash(hashToken(rawToken))
-                .expiresAt(Instant.now().plus(emailVerificationProperties.tokenTtl()))
-                .build());
+        EmailVerificationToken emailVerificationToken = EmailVerificationToken.builder()
+            .user(user)
+            .tokenHash(hashToken(rawToken))
+            .expiresAt(Instant.now().plus(emailVerificationProperties.tokenTtl()))
+            .build();
+
+        tokenRepository.save(emailVerificationToken);
 
         emailService.sendEmail(
                 user.getEmail(),
@@ -47,8 +56,21 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
     }
 
     @Override
+    @Transactional
     public void verifyEmail(VerifyEmailRequestDTO requestDTO) {
-        
+        String hashedToken = hashToken(requestDTO.token());
+
+        EmailVerificationToken emailVerificationToken = tokenRepository.findByTokenHash(hashedToken)
+            .filter(t -> !t.isExpired())
+            .filter(t -> t.getUser().getStatus() == AccountStatus.PENDING_VERIFICATION)
+            .orElseThrow(() -> new InvalidVerificationTokenException("Verification token is invalid"));
+
+        User user = emailVerificationToken.getUser();
+
+        user.setStatus(AccountStatus.ACTIVE);
+        userRepository.save(user);
+
+        tokenRepository.deleteByUser(user);
     }
 
     private String buildBody(User user, String rawToken) {
