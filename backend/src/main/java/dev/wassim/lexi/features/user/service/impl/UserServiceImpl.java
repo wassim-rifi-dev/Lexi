@@ -17,4 +17,9 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserNotFoundException("User with email + " + email + " not existe."));
     }
+
+    @Override
+    public boolean existUserByEmail(String email) {
+        return userRepository.existsByEmail(email);
+    }
 }
