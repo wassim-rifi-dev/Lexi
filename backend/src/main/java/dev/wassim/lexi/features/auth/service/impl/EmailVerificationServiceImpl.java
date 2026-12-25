@@ -2,6 +2,7 @@ package dev.wassim.lexi.features.auth.service.impl;
 
 import dev.wassim.lexi.common.properties.AppProperties;
 import dev.wassim.lexi.common.service.EmailService;
+import dev.wassim.lexi.features.auth.dto.request.ResendVerificationRequestDTO;
 import dev.wassim.lexi.features.auth.dto.request.VerifyEmailRequestDTO;
 import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
 import dev.wassim.lexi.features.auth.properties.EmailVerificationProperties;
@@ -22,6 +23,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.HexFormat;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -56,6 +58,20 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
                 "Vérifiez votre adresse email",
                 buildVerifyEmailBody(user, rawToken)
         );
+    }
+
+    @Override
+    @Transactional
+    public void resendVerificationEmail(ResendVerificationRequestDTO requestDTO) {
+        String email = requestDTO.email().trim().toLowerCase(Locale.ROOT);
+
+        // Réponse identique dans tous les cas : ne révèle pas si l'email existe.
+        userRepository.findByEmail(email)
+                .filter(user -> user.getStatus() == AccountStatus.PENDING_VERIFICATION)
+                .filter(user -> tokenRepository.findByUser(user)
+                        .map(t -> !t.getCreatedAt().plus(emailVerificationProperties.resendCooldown()).isAfter(Instant.now()))
+                        .orElse(true))
+                .ifPresent(this::sendVerificationEmail);
     }
 
     @Override

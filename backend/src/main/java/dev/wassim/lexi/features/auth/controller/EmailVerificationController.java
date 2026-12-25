@@ -1,5 +1,6 @@
 package dev.wassim.lexi.features.auth.controller;
 
+import dev.wassim.lexi.features.auth.dto.request.ResendVerificationRequestDTO;
 import dev.wassim.lexi.features.auth.dto.request.VerifyEmailRequestDTO;
 import dev.wassim.lexi.features.auth.service.EmailVerificationService;
 import jakarta.validation.Valid;
@@ -17,6 +18,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class EmailVerificationController {
 
     private final EmailVerificationService emailVerificationService;
+
+    @PostMapping("/resend-verification")
+    public ResponseEntity<Void> resendVerification(
+        @Valid @RequestBody ResendVerificationRequestDTO requestDTO
+    ) {
+        emailVerificationService.resendVerificationEmail(requestDTO);
+
+        return ResponseEntity
+                .status(HttpStatus.NO_CONTENT)
+                .build();
+    }
 
     @PostMapping("/verify-email")
     public ResponseEntity<Void> verifyEmail(

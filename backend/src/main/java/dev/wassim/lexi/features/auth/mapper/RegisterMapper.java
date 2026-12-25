@@ -13,6 +13,11 @@ import java.util.Locale;
 @Mapper(componentModel = "spring", imports = {Instant.class, Locale.class, AccountStatus.class, Role.class})
 public interface RegisterMapper {
 
+    @Mapping(target = "email", expression = "java(request.email().trim().toLowerCase(Locale.ROOT))")
+    @Mapping(target = "firstName", expression = "java(request.firstName().trim())")
+    @Mapping(target = "lastName", expression = "java(request.lastName().trim())")
+    @Mapping(target = "username", expression = "java(request.username().trim())")
+    @Mapping(target = "passwordHash", source = "encodedPassword")
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "deletionRequestedAt", ignore = true)
     @Mapping(target = "createdAt", ignore = true)

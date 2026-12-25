@@ -35,7 +35,7 @@ public class User {
     @Column(name = "last_name", nullable = false, length = 100)
     private String lastName;
 
-    @Column(name = "username", nullable = false, length = 50)
+    @Column(name = "username", nullable = false, unique = true, length = 50)
     private String username;
 
     @Enumerated(EnumType.STRING)
@@ -48,9 +48,11 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, length = 30)
+    @Builder.Default
     private Role role = Role.USER;
 
     @Column(name = "onboarding_step", nullable = false)
+    @Builder.Default
     private int onboardingStep = 0;
 
     @Column(name = "terms_accepted_at")

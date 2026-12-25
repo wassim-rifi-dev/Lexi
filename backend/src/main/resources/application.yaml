@@ -39,6 +39,7 @@ lexi:
     token-chars: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789
     token-length: 6
     token-ttl: 15m
+    resend-cooldown: 60s
     verify-email-path: /verify-email
     login-path: /login
 
