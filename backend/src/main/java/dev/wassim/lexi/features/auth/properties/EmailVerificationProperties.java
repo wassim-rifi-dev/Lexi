@@ -9,6 +9,7 @@ public record EmailVerificationProperties(
         String tokenChars,
         int tokenLength,
         Duration tokenTtl,
+        Duration resendCooldown,
         String verifyEmailPath,
         String loginPath
 ) {}

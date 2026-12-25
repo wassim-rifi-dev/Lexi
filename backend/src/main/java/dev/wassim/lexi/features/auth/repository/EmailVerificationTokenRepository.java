@@ -13,6 +13,8 @@ public interface EmailVerificationTokenRepository extends JpaRepository<EmailVer
 
     Optional<EmailVerificationToken> findByTokenHash(String tokenHash);
 
+    Optional<EmailVerificationToken> findByUser(User user);
+
     @Modifying
     @Query("DELETE FROM EmailVerificationToken t WHERE t.user = :user")
     void deleteByUser(User user);
