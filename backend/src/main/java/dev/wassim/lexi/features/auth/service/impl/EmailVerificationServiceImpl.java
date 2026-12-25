@@ -65,7 +65,6 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
     public void resendVerificationEmail(ResendVerificationRequestDTO requestDTO) {
         String email = requestDTO.email().trim().toLowerCase(Locale.ROOT);
 
-        // Réponse identique dans tous les cas : ne révèle pas si l'email existe.
         userRepository.findByEmail(email)
                 .filter(user -> user.getStatus() == AccountStatus.PENDING_VERIFICATION)
                 .filter(user -> tokenRepository.findByUser(user)
