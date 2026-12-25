@@ -42,8 +42,10 @@ public class RegisterServiceImpl implements RegisterService {
             throw new EmailAlreadyUsedException("Email " + email + " is already used.");
         }
 
-        if (userRepository.existsByUsername(request.username())) {
-            throw new UsernameAlreadyUsedException("Username " + request.username() + " is already used.");
+        String username = request.username().trim();
+
+        if (userRepository.existsByUsername(username)) {
+            throw new UsernameAlreadyUsedException("Username " + username + " is already used.");
         }
 
         User user = registerMapper.toEntity(request, passwordEncoder.encode(request.password()));

@@ -48,9 +48,11 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false, length = 30)
+    @Builder.Default
     private Role role = Role.USER;
 
     @Column(name = "onboarding_step", nullable = false)
+    @Builder.Default
     private int onboardingStep = 0;
 
     @Column(name = "terms_accepted_at")
