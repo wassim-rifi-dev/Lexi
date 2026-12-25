@@ -8,5 +8,7 @@ import java.time.Duration;
 public record EmailVerificationProperties(
         String tokenChars,
         int tokenLength,
-        Duration tokenTtl
+        Duration tokenTtl,
+        String verifyEmailPath,
+        String loginPath
 ) {}
