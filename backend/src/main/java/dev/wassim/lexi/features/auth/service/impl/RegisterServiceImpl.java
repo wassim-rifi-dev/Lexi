@@ -11,6 +11,7 @@ import dev.wassim.lexi.features.user.model.enums.Role;
 import dev.wassim.lexi.features.user.repository.UserRepository;
 import dev.wassim.lexi.features.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,7 +46,12 @@ public class RegisterServiceImpl implements RegisterService {
         user.setRole(Role.USER);
         user.setTermsAcceptedAt(Instant.now());
 
-        User savedUser = userRepository.save(user);
+        User savedUser;
+        try {
+            savedUser = userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new EmailAlreadyUsedException("Email " + email + " is already used.");
+        }
 
         emailVerificationService.sendVerificationEmail(savedUser);
     }
