@@ -57,6 +57,9 @@ public class RegisterServiceImpl implements RegisterService {
         try {
             savedUser = userRepository.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
+            if (userRepository.existsByUsername(username)) {
+                throw new UsernameAlreadyUsedException("Username " + username + " is already used.");
+            }
             throw new EmailAlreadyUsedException("Email " + email + " is already used.");
         }
 
