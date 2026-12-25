@@ -1,5 +1,6 @@
 package dev.wassim.lexi.features.auth.service.impl;
 
+import dev.wassim.lexi.common.properties.AppProperties;
 import dev.wassim.lexi.common.service.EmailService;
 import dev.wassim.lexi.features.auth.dto.request.VerifyEmailRequestDTO;
 import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
@@ -27,6 +28,8 @@ import java.util.HexFormat;
 public class EmailVerificationServiceImpl implements EmailVerificationService {
     private final EmailVerificationProperties emailVerificationProperties;
 
+    private final AppProperties appProperties;
+
     private final EmailVerificationTokenRepository tokenRepository;
 
     private final EmailService emailService;
@@ -51,7 +54,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         emailService.sendEmail(
                 user.getEmail(),
                 "Vérifiez votre adresse email",
-                buildBody(user, rawToken)
+                buildVerifyEmailBody(user, rawToken)
         );
     }
 
@@ -71,19 +74,42 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         userRepository.save(user);
 
         tokenRepository.deleteByUser(user);
+
+        sendEmailVerifiedConfirmation(user);
     }
 
-    private String buildBody(User user, String rawToken) {
+    private void sendEmailVerifiedConfirmation(User user) {
+        emailService.sendEmail(
+                user.getEmail(),
+                "Votre email est vérifié",
+                """
+                Bonjour %s,
+
+                Votre adresse email a été vérifiée avec succès.
+                Votre compte est maintenant actif.
+
+                Connectez-vous ici : %s
+                """.formatted(
+                user.getFirstName(),
+                appProperties.url() + emailVerificationProperties.loginPath()
+        )
+        );
+    }
+
+    private String buildVerifyEmailBody(User user, String rawToken) {
         return """
                 Bonjour %s,
 
                 Votre code de vérification est : %s
 
                 Il expire dans %d minutes.
+
+                Vérifiez votre email ici : %s
                 """.formatted(
                 user.getFirstName(),
                 rawToken,
-                emailVerificationProperties.tokenTtl().toMinutes()
+                emailVerificationProperties.tokenTtl().toMinutes(),
+                appProperties.url() + emailVerificationProperties.verifyEmailPath()
         );
     }
 

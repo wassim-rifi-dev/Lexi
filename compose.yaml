@@ -30,6 +30,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:? Set JWT_SECRET in .env}
       MAIL_USERNAME: ${MAIL_USERNAME:? Set MAIL_USERNAME in .env}
       MAIL_PASSWORD: ${MAIL_PASSWORD:? Set MAIL_PASSWORD in .env}
+      FRONTEND_URL: ${FRONTEND_URL:http://localhost:4200}
 
     ports:
       - "8080:8080"

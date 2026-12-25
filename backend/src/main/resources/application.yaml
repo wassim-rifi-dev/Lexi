@@ -29,6 +29,8 @@ spring:
       ddl-auto: validate
 
 lexi:
+  url: ${FRONTEND_URL:http://localhost:4200}
+
   email:
     from: ${MAIL_FROM:wassimrifi.dev@gmail.com}
     sender-name: Lexi
@@ -37,6 +39,8 @@ lexi:
     token-chars: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789
     token-length: 6
     token-ttl: 15m
+    verify-email-path: /verify-email
+    login-path: /login
 
   security:
     jwt-secret: ${JWT_SECRET}

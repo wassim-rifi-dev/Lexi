@@ -7,6 +7,7 @@ import dev.wassim.lexi.features.auth.service.EmailVerificationService;
 import dev.wassim.lexi.features.auth.service.RegisterService;
 import dev.wassim.lexi.features.user.model.entity.User;
 import dev.wassim.lexi.features.user.model.enums.AccountStatus;
+import dev.wassim.lexi.features.user.model.enums.Role;
 import dev.wassim.lexi.features.user.repository.UserRepository;
 import dev.wassim.lexi.features.user.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +41,7 @@ public class RegisterServiceImpl implements RegisterService {
 
         User user = registerMapper.toEntity(request, passwordEncoder.encode(request.password()));
         user.setStatus(AccountStatus.PENDING_VERIFICATION);
+        user.setRole(Role.USER);
 
         User savedUser = userRepository.save(user);
 
