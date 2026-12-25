@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.Locale;
 
 @Service
@@ -42,6 +43,7 @@ public class RegisterServiceImpl implements RegisterService {
         User user = registerMapper.toEntity(request, passwordEncoder.encode(request.password()));
         user.setStatus(AccountStatus.PENDING_VERIFICATION);
         user.setRole(Role.USER);
+        user.setTermsAcceptedAt(Instant.now());
 
         User savedUser = userRepository.save(user);
 
