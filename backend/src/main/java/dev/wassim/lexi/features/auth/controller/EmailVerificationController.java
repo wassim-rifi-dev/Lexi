@@ -1,7 +1,6 @@
 package dev.wassim.lexi.features.auth.controller;
 
 import dev.wassim.lexi.features.auth.dto.request.VerifyEmailRequestDTO;
-import dev.wassim.lexi.features.auth.model.entity.EmailVerificationToken;
 import dev.wassim.lexi.features.auth.service.EmailVerificationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
