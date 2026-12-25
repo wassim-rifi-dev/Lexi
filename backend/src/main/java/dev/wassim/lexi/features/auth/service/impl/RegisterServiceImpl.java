@@ -12,14 +12,15 @@ import dev.wassim.lexi.features.user.model.enums.Role;
 import dev.wassim.lexi.features.user.repository.UserRepository;
 import dev.wassim.lexi.features.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Locale;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RegisterServiceImpl implements RegisterService {
@@ -34,7 +35,6 @@ public class RegisterServiceImpl implements RegisterService {
     private final EmailVerificationService emailVerificationService;
 
     @Override
-    @Transactional
     public void register(RegisterRequestDTO request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
 
@@ -58,6 +58,10 @@ public class RegisterServiceImpl implements RegisterService {
             throw new EmailAlreadyUsedException("Email " + email + " is already used.");
         }
 
-        emailVerificationService.sendVerificationEmail(savedUser);
+        try {
+            emailVerificationService.sendVerificationEmail(savedUser);
+        } catch (Exception e) {
+            log.error("Account {} created but verification email could not be sent", savedUser.getId(), e);
+        }
     }
 }
