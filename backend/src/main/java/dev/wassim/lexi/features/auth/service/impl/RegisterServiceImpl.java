@@ -5,6 +5,7 @@ import dev.wassim.lexi.features.auth.dto.request.RegisterRequestDTO;
 import dev.wassim.lexi.features.auth.mapper.RegisterMapper;
 import dev.wassim.lexi.features.auth.service.EmailVerificationService;
 import dev.wassim.lexi.features.auth.service.RegisterService;
+import dev.wassim.lexi.features.user.exception.UsernameAlreadyUsedException;
 import dev.wassim.lexi.features.user.model.entity.User;
 import dev.wassim.lexi.features.user.model.enums.AccountStatus;
 import dev.wassim.lexi.features.user.model.enums.Role;
@@ -39,6 +40,10 @@ public class RegisterServiceImpl implements RegisterService {
 
         if (userService.existUserByEmail(email)) {
             throw new EmailAlreadyUsedException("Email " + email + " is already used.");
+        }
+
+        if (userRepository.existsByUsername(request.username())) {
+            throw new UsernameAlreadyUsedException("Username " + request.username() + " is already used.");
         }
 
         User user = registerMapper.toEntity(request, passwordEncoder.encode(request.password()));

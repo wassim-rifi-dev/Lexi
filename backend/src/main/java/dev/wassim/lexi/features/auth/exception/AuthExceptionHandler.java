@@ -2,6 +2,7 @@ package dev.wassim.lexi.features.auth.exception;
 
 import dev.wassim.lexi.features.user.exception.EmailAlreadyUsedException;
 import dev.wassim.lexi.features.user.exception.InactiveUserException;
+import dev.wassim.lexi.features.user.exception.UsernameAlreadyUsedException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,6 +24,19 @@ public class AuthExceptionHandler {
         );
 
         problem.setTitle("Email already used");
+
+        return problem;
+    }
+
+    @ExceptionHandler(UsernameAlreadyUsedException.class)
+    public ProblemDetail handleUsernameAlreadyUsed(UsernameAlreadyUsedException exception) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+
+        problem.setTitle("Username already used");
 
         return problem;
     }

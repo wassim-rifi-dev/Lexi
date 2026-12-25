@@ -22,4 +22,9 @@ public class UserServiceImpl implements UserService {
     public boolean existUserByEmail(String email) {
         return userRepository.existsByEmail(email);
     }
+
+    @Override
+    public boolean existsUserByUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
 }
