@@ -16,5 +16,18 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: dev
 
+  frontend:
+    build:
+      dockerfile: Dockerfile.dev
+
+    container_name: lexi-frontend-dev
+
+    ports:
+      - "4200:4200"
+
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
 volumes:
   postgres_dev_data:

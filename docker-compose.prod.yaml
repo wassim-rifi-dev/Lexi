@@ -13,5 +13,16 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: prod
 
+  frontend:
+    build:
+      dockerfile: Dockerfile.prod
+      args:
+        BUILD_CONFIGURATION: production
+
+    container_name: lexi-frontend-prod
+
+    ports:
+      - "80:80"
+
 volumes:
   postgres_prod_data:

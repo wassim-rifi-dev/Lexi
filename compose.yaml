@@ -42,6 +42,13 @@ services:
     networks:
       - lexi_network
 
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    networks:
+      - lexi_network
+
 networks:
   lexi_network:
     driver: bridge
