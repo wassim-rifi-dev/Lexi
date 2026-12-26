@@ -1,0 +1,36 @@
+
+# Dependencies
+node_modules/
+
+# Angular build output
+dist/
+.angular/
+
+# Git
+.git/
+.gitignore
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/
