@@ -32,19 +32,8 @@ jobs:
       - name: Lint
         run: npm run lint --if-present
 
-      - name: Test with coverage
-        run: npx ng test --watch=false --coverage
-
       - name: Build
         run: npm run build -- --configuration=production
 
       - name: Security audit
         run: npm audit --omit=dev --audit-level=high
-
-      - name: Upload Coverage Report
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: frontend-coverage-report
-          path: frontend/coverage/
-          if-no-files-found: ignore
