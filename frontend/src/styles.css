@@ -1,3 +1,81 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --violet: #7c3aed;          /* Violet Lexi */
+  --violet-hover: #6d28d9;
+  --xp: #facc15;
+  --streak: #f59e0b;
+}
+
+/* Mode clair */
+:root {
+  color-scheme: light;
+  --bg: #faf8ff;              /* Fond */
+  --surface: #ffffff;
+  --border: #e6e0f2;
+  --border-strong: #d9d2e6;
+  --fg: #1b1426;              /* Encre */
+  --muted: #6b5f86;
+  --primary: var(--violet);
+  --primary-hover: var(--violet-hover);
+  --on-primary: #ffffff;
+  --accent: #ede7fe;          /* Lavande */
+  --on-accent: #2e1065;
+  --active-bg: #f3eeff;       /* étape en cours */
+  --active-border: #c4b5fd;
+  --success: #15803d;
+  --on-success: #ffffff;
+  --error: #e11d48;
+  --on-error: #ffffff;
+}
+
+/* Mode sombre */
+.dark {
+  color-scheme: dark;
+  --bg: #0d0a14;              /* Nuit */
+  --surface: #16121f;
+  --border: #2b2338;
+  --border-strong: #3a2f4d;
+  --fg: #f5f2fa;              /* Texte */
+  --muted: #a79dba;
+  --accent: #c4b5fd;          /* Lilas */
+  --on-accent: #2e1065;
+  --active-bg: #1e1829;
+  --active-border: #4c2f8a;
+  --success: #4ade80;
+  --on-success: #052e16;
+  --error: #fb7185;
+  --on-error: #4c0519;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-active-bg: var(--active-bg);
+  --color-active-border: var(--active-border);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-xp: var(--xp);
+  --color-streak: var(--streak);
+  --font-sans: "Readex Pro", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Readex Pro", system-ui, sans-serif;
+}
