@@ -1,4 +1,4 @@
-import { common } from './environment';
+import { common } from './environment.common';
 
 export const environment = {
   ...common,
