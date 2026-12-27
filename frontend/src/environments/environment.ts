@@ -1,1 +1,4 @@
-export const environment = {};
+export const common = {
+  appName: "Lexi",
+  appVersion: "1.0.0"
+};
