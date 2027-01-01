@@ -7,8 +7,8 @@ import { Theme } from '../../models/theme.type';
 export class ThemeService {
 
     theme = signal<Theme>(
-        (localStorage.getItem("theme") as Theme) || 'light'
-    )
+        localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
+    );
 
     constructor() {
         this.applyTheme(this.theme())

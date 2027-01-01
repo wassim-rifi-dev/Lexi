@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   --violet: #7c3aed;          /* Violet Lexi */
@@ -33,7 +33,7 @@
 }
 
 /* Mode sombre */
-.dark {
+[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0d0a14;              /* Nuit */
   --surface: #16121f;
