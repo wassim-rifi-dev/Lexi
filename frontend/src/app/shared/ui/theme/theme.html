@@ -1,0 +1,15 @@
+<button 
+    type="button"
+    (click) = "toggleTheme()"
+    aria-label="Toggle theme" 
+    class="inline-flex items-center justify-center rounded-md border p-2 transition hover:opacity-80"
+>
+
+    @if (isDark()) {
+        <svg lucideMoon class="h-5 w-5"></svg>
+    } 
+    @else {
+        <svg lucideSun class="h-5 w-5"></svg>
+    }
+
+</button>
